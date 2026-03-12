@@ -1,0 +1,220 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0b0c10;
+perspective:1000px;
+overflow:hidden;
+}
+
+/* Fon ulduzlar */
+.novruz-bg{
+position:absolute;
+width:100%;
+height:100%;
+background:radial-gradient(circle at bottom, #fffae6, #0b0c10 70%);
+z-index:0;
+overflow:hidden;
+}
+
+.novruz-bg::before{
+content:"";
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+box-shadow:
+50px 100px white, 120px 200px white, 200px 50px white, 300px 180px white,
+400px 70px white, 500px 220px white, 600px 90px white, 700px 150px white,
+800px 60px white, 900px 200px white;
+animation:twinkle 3s linear infinite;
+}
+
+@keyframes twinkle{
+0%,100%{opacity:0.3;}
+50%{opacity:1;}
+}
+
+
+
+
+@keyframes fireMove{
+0%{background-position-x:0;}
+100%{background-position-x:100px;}
+}
+
+/* Kart gradient fon */
+.card{
+position:relative;
+width:300px;
+padding:30px;
+text-align:center;
+border-radius:20px;
+background: linear-gradient(145deg, rgba(0,255,255,0.2), rgba(0,150,255,0.3), rgba(0,255,255,0.2));
+border:3px solid #00ffff;
+box-shadow:0 0 30px #00ffff;
+transition:0.3s;
+transform-style:preserve-3d;
+z-index:1;
+animation:neonPulse 1.5s linear infinite alternate;
+}
+
+/* Neon pulse */
+@keyframes neonPulse{
+0%,100%{box-shadow:0 0 30px #00ffff;}
+50%{box-shadow:0 0 60px #00ffff;}
+}
+
+/* Hover 3D + halo aura + sparks */
+.card::after{
+content:"";
+position:absolute;
+top:-10px;
+left:-10px;
+width:calc(100% + 20px);
+height:calc(100% + 20px);
+border-radius:25px;
+box-shadow:0 0 0 #00ffff;
+transition:0.3s;
+z-index:-1;
+}
+
+.card:hover::after{
+box-shadow:0 0 40px #00ffff, 0 0 60px #00ffff inset, 0 0 100px #00ffff, 0 0 120px #00ffff inset;
+}
+
+.card:hover{
+transform:rotateY(10deg) rotateX(5deg) scale(1.08) translateY(-8px);
+box-shadow:0 0 80px #00ffff,0 0 110px #00ffff inset;
+}
+
+/* Avatar */
+.avatar{
+width:120px;
+height:120px;
+margin:0 auto 15px auto;
+border-radius:50%;
+overflow:hidden;
+border:3px solid #00ffff;
+transition:0.6s;
+}
+
+.card:hover .avatar{
+transform:rotateY(360deg);
+}
+
+.avatar img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* Follow düyməsi */
+.buttons button{
+margin:8px;
+padding:10px 20px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+background:#00ffff;
+color:black;
+animation:buttonGlow 1.5s linear infinite;
+}
+
+.buttons button:hover{
+transform:scale(1.1);
+background:#00ffff;
+box-shadow:0 0 30px #00ffff;
+}
+
+@keyframes buttonGlow{
+0%,100%{box-shadow:0 0 10px #00ffff;}
+50%{box-shadow:0 0 30px #00ffff;}
+}
+
+/* Kart ətrafında particles */
+.particles{
+position:absolute;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:0;
+background-image:radial-gradient(circle, #00ffff 1px, transparent 1px);
+background-size:10px 10px;
+animation:particlesMove 20s linear infinite;
+}
+
+@keyframes particlesMove{
+0%{background-position:0 0;}
+100%{background-position:200px 200px;}
+}
+
+
+
+/* Mövcud .card hissəsini bu rənglərlə yenilə */
+.card {
+    position: relative;
+    width: 300px;
+    padding: 30px;
+    text-align: center;
+    border-radius: 20px;
+    /* Alov və Səməni rəngləri qarışığı */
+    background: linear-gradient(145deg, rgba(255, 69, 0, 0.2), rgba(50, 205, 50, 0.2)); 
+    border: 3px solid #ff4500;
+    box-shadow: 0 0 30px #ff4500;
+    transition: 0.3s;
+    transform-style: preserve-3d;
+    z-index: 1;
+    animation: firePulse 1.5s linear infinite alternate;
+}
+
+/* Səməni Yaşılı Yazı Effekti */
+.card p {
+    color: #32cd32;
+    font-weight: bold;
+    text-shadow: 0 0 10px #32cd32;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Tonqalın qığılcımları (Aşağıdan yuxarı uçanlar) */
+.particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(circle, #ff4500 2px, transparent 2px);
+    background-size: 30px 30px;
+    animation: sparkMove 3s linear infinite;
+}
+
+@keyframes sparkMove {
+    0% { transform: translateY(100%) scale(0.5); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-100%) scale(1.2); opacity: 0; }
+}
+
+@keyframes firePulse {
+    0% { box-shadow: 0 0 30px #ff4500; border-color: #ff4500; }
+    100% { box-shadow: 0 0 60px #ffd700; border-color: #ffd700; }
+}
+
+.buttons button {
+    background: #ff4500;
+    color: white;
+    box-shadow: 0 0 15px #ff4500;
+}
+
+
+
